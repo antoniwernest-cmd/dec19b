@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Hang Gliding Cloze – Full Rules (No Regen + Colours)</title>
+<style>
+:root{
+  --bg:#f6f7fb; --card:#ffffff; --ink:#1b1f2a; --muted:#5b6476;
+  --r:18px; --shadow:0 10px 30px rgba(0,0,0,.10);
+  --font:"Century Gothic",system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+  --soft:#eef3ff; --line:rgba(0,0,0,.10);
+}
+body{margin:0;font-family:var(--font);background:var(--bg);color:var(--ink);overscroll-behavior:contain;}
+.wrap{max-width:1100px;margin:0 auto;padding:14px 12px 28px;}
+.topbar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.brand{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.badge{background:#111827;color:#fff;padding:8px 12px;border-radius:999px;font-weight:900}
+.pill{background:var(--soft);color:#1f3b8f;border:1px solid rgba(31,59,143,.18);padding:6px 10px;border-radius:999px;font-weight:900}
+.meta{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.meta input{font:inherit;padding:10px 12px;border-radius:12px;border:2px solid rgba(0,0,0,.15);outline:none;min-width:220px}
+
+.panel{margin-top:12px;background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden}
+.head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.title{font-size:18px;font-weight:900}
+.hint{font-size:13px;color:var(--muted)}
+.stage{padding:14px}
+.nav{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:12px 14px;border-top:1px solid var(--line);flex-wrap:wrap}
+.btn{font:inherit;border:none;border-radius:14px;padding:10px 14px;font-weight:900;cursor:pointer}
+.btnNav{background:#111827;color:#fff}
+.btnGhost{background:#e9edf6;color:#111827}
+.btnWarn{background:#fee2e2;color:#991b1b}
+
+.page{display:none}
+.page.active{display:block}
+
+.card{background:#fbfcff;border:1px solid var(--line);border-radius:16px;padding:14px}
+.block{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-start}
+.story{flex:1 1 600px}
+.bank{flex:0 1 360px;background:var(--soft);border:1px solid rgba(43,124,255,.20);border-radius:16px;padding:12px}
+.bankTitle{font-weight:900;margin-bottom:10px}
+.story p{margin:0 0 10px 0;line-height:1.5;font-size:18px}
+
+.blank{display:inline-flex;align-items:center;justify-content:center;min-width:120px;min-height:44px;
+  border-radius:12px;border:2px dashed rgba(37,99,235,.55);background:#fff;padding:4px 10px;vertical-align:middle;
+  font-weight:900;color:#111827;}
+.blank.filled{border-style:solid;border-color:rgba(16,185,129,.65)}
+.blank.hover{outline:4px solid rgba(37,99,235,.25)}
+.ph{opacity:.35;font-weight:900}
+
+.token{user-select:none;touch-action:none;display:inline-flex;align-items:center;justify-content:center;
+  padding:10px 14px;border-radius:14px;border:2px solid rgba(0,0,0,.14);background:#fff;
+  font-weight:900;font-size:18px;cursor:grab;box-shadow:0 6px 14px rgba(0,0,0,.10);}
+.token:active{cursor:grabbing}
+.bankRow{display:flex;gap:10px;flex-wrap:wrap}
+.slot{min-height:44px}
+.floater{position:fixed;left:-9999px;top:-9999px;z-index:9999;pointer-events:none}
+
+.mcq{margin-top:14px}
+.mcqTitle{font-weight:900;margin:12px 0 8px 0}
+.q{background:#ffffff;border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
+.q .qtext{font-weight:900;margin-bottom:8px}
+.choice{display:flex;gap:10px;align-items:center;margin:6px 0}
+.choice input{transform:scale(1.2)}
+.smallNote{color:var(--muted);font-size:13px;margin-top:10px}
+
+/* Colour rules */
+.pink{color:#ec4899;font-weight:900;}
+.blue{color:#2563eb;font-weight:900;}
+.purple{color:#16a34a;font-weight:900;} /* r-controlled = green */
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="brand">
+      <div class="badge">Cloze</div>
+      <div class="pill">No regeneration • Tokens MOVE • No extras • Drag-back-out • Auto-scroll • Autosave • CSV-ready • No score shown • SHIFT+Confirm+PIN reset</div>
+    </div>
+    <div class="meta">
+      <input id="studentId" placeholder="Student ID" autocomplete="off"/>
+      <input id="workDate" type="date"/>
+    </div>
+  </div>
+
+  <form name="hangglide-cloze-3-noregen-colours" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="mainForm">
+    <input type="hidden" name="form-name" value="hangglide-cloze-3-noregen-colours"/>
+    <p style="display:none"><label>Don’t fill this out: <input name="bot-field"/></label></p>
+
+    <input type="hidden" name="student_id"/>
+    <input type="hidden" name="work_date"/>
+
+    <input type="hidden" name="ch1_blank1_correct" value="bumpy"><input type="hidden" name="ch1_blank1_student" value=""><input type="hidden" name="ch1_blank1_result" value=""><input type="hidden" name="ch1_blank2_correct" value="flat"><input type="hidden" name="ch1_blank2_student" value=""><input type="hidden" name="ch1_blank2_result" value=""><input type="hidden" name="ch1_blank3_correct" value="pump"><input type="hidden" name="ch1_blank3_student" value=""><input type="hidden" name="ch1_blank3_result" value=""><input type="hidden" name="ch1_mcq1_correct" value="A"><input type="hidden" name="ch1_mcq1_student" value=""><input type="hidden" name="ch1_mcq1_result" value=""><input type="hidden" name="ch1_mcq2_correct" value="A"><input type="hidden" name="ch1_mcq2_student" value=""><input type="hidden" name="ch1_mcq2_result" value=""><input type="hidden" name="ch2_blank1_correct" value="cold"><input type="hidden" name="ch2_blank1_student" value=""><input type="hidden" name="ch2_blank1_result" value=""><input type="hidden" name="ch2_blank2_correct" value="in"><input type="hidden" name="ch2_blank2_student" value=""><input type="hidden" name="ch2_blank2_result" value=""><input type="hidden" name="ch2_blank3_correct" value="calm"><input type="hidden" name="ch2_blank3_student" value=""><input type="hidden" name="ch2_blank3_result" value=""><input type="hidden" name="ch2_mcq1_correct" value="A"><input type="hidden" name="ch2_mcq1_student" value=""><input type="hidden" name="ch2_mcq1_result" value=""><input type="hidden" name="ch2_mcq2_correct" value="A"><input type="hidden" name="ch2_mcq2_student" value=""><input type="hidden" name="ch2_mcq2_result" value=""><input type="hidden" name="ch3_blank1_correct" value="path"><input type="hidden" name="ch3_blank1_student" value=""><input type="hidden" name="ch3_blank1_result" value=""><input type="hidden" name="ch3_blank2_correct" value="voice"><input type="hidden" name="ch3_blank2_student" value=""><input type="hidden" name="ch3_blank2_result" value=""><input type="hidden" name="ch3_blank3_correct" value="together"><input type="hidden" name="ch3_blank3_student" value=""><input type="hidden" name="ch3_blank3_result" value=""><input type="hidden" name="ch3_mcq1_correct" value="A"><input type="hidden" name="ch3_mcq1_student" value=""><input type="hidden" name="ch3_mcq1_result" value=""><input type="hidden" name="ch3_mcq2_correct" value="A"><input type="hidden" name="ch3_mcq2_student" value=""><input type="hidden" name="ch3_mcq2_result" value=""><input type="hidden" name="ch4_blank1_correct" value="hard"><input type="hidden" name="ch4_blank1_student" value=""><input type="hidden" name="ch4_blank1_result" value=""><input type="hidden" name="ch4_blank2_correct" value="water"><input type="hidden" name="ch4_blank2_student" value=""><input type="hidden" name="ch4_blank2_result" value=""><input type="hidden" name="ch4_blank3_correct" value="packs"><input type="hidden" name="ch4_blank3_student" value=""><input type="hidden" name="ch4_blank3_result" value=""><input type="hidden" name="ch4_mcq1_correct" value="A"><input type="hidden" name="ch4_mcq1_student" value=""><input type="hidden" name="ch4_mcq1_result" value=""><input type="hidden" name="ch4_mcq2_correct" value="A"><input type="hidden" name="ch4_mcq2_student" value=""><input type="hidden" name="ch4_mcq2_result" value=""><input type="hidden" name="ch5_blank1_correct" value="strong"><input type="hidden" name="ch5_blank1_student" value=""><input type="hidden" name="ch5_blank1_result" value=""><input type="hidden" name="ch5_blank2_correct" value="nervous"><input type="hidden" name="ch5_blank2_student" value=""><input type="hidden" name="ch5_blank2_result" value=""><input type="hidden" name="ch5_blank3_correct" value="helmet"><input type="hidden" name="ch5_blank3_student" value=""><input type="hidden" name="ch5_blank3_result" value=""><input type="hidden" name="ch5_mcq1_correct" value="A"><input type="hidden" name="ch5_mcq1_student" value=""><input type="hidden" name="ch5_mcq1_result" value=""><input type="hidden" name="ch5_mcq2_correct" value="A"><input type="hidden" name="ch5_mcq2_student" value=""><input type="hidden" name="ch5_mcq2_result" value=""><input type="hidden" name="tally_correct" value=""><input type="hidden" name="tally_incorrect" value=""><input type="hidden" name="tally_blank" value=""><input type="hidden" name="score_percent_hidden" value="">
+
+    <div class="panel">
+      <div class="head">
+        <div>
+          <div class="title" id="pageTitle">Loading…</div>
+          <div class="hint" id="pageHint">Drag each word into the blank.</div>
+        </div>
+        <div class="pill" id="pagePill">Page</div>
+      </div>
+
+      <div class="stage" id="pagesHost"></div>
+
+      <div class="nav">
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+          <button type="button" class="btn btnNav" id="prevBtn">Back</button>
+          <button type="button" class="btn btnNav" id="nextBtn">Next</button>
+          <button type="button" class="btn btnWarn" id="resetBtn" title="Hold SHIFT while clicking">Reset Page</button>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+          <span class="hint">Saved automatically.</span>
+          <button type="submit" class="btn btnGhost">Submit</button>
+        </div>
+      </div>
+    </div>
+  </form>
+</div>
+
+<div class="floater" id="floater"></div>
+
+<script>
+const DATA = {"intro": {"id": "intro", "emoji": "🌟", "title": "Introduction", "text": ["Peter and Luna go on a trip in Vancouver.", "They travel with their friends Adrian, Alice, Cameron, and Jenny.", "Skyway Steve helps them learn and stay safe.", "All day, they solve problems by helping each other."]}, "chapters": [{"id": "ch1", "emoji": "🚙", "title": "Chapter 1: The Jeep", "text": ["The friends ride in a jeep. The road is {{b1}}. The jeep stops. A tire is {{b2}}.", "Everyone stays calm. Peter holds the tools. Luna looks for the {{b3}}. Skyway Steve shows them what to do.", "They work together. The tire is fixed. The jeep can drive again."], "blanks": [{"key": "b1", "correct": "bumpy"}, {"key": "b2", "correct": "flat"}, {"key": "b3", "correct": "pump"}], "bank": ["bumpy", "flat", "pump"], "mcq": [{"q": "What problem happened?", "choices": ["A) The jeep had a flat tire", "B) The jeep flew away", "C) The jeep turned into a boat"], "correct": "A"}, {"q": "How did they solve it?", "choices": ["A) They worked together", "B) They ignored it", "C) They ran away"], "correct": "A"}]}, {"id": "ch2", "emoji": "🚣", "title": "Chapter 2: The River", "text": ["The friends paddle up a river. The water is {{b1}}. The boat tips. Two friends fall {{b2}}.", "They are not hurt. The others pull them back in. Skyway Steve says, “Stay {{b3}}.”", "They keep paddling and reach the next stop."], "blanks": [{"key": "b1", "correct": "cold"}, {"key": "b2", "correct": "in"}, {"key": "b3", "correct": "calm"}], "bank": ["cold", "in", "calm"], "mcq": [{"q": "What happened on the river?", "choices": ["A) The boat tipped", "B) The boat became a bus", "C) The river dried up"], "correct": "A"}, {"q": "What did the group do?", "choices": ["A) They pulled friends back in", "B) They laughed and left", "C) They hid"], "correct": "A"}]}, {"id": "ch3", "emoji": "🐎", "title": "Chapter 3: The Horses", "text": ["The friends ride horses on a trail. The trail splits. Two riders go the wrong {{b1}}.", "The group stops and calls out. They listen for a {{b2}}. They follow the sound.", "They find their friends. Everyone rides back {{b3}}."], "blanks": [{"key": "b1", "correct": "path"}, {"key": "b2", "correct": "voice"}, {"key": "b3", "correct": "together"}], "bank": ["path", "voice", "together"], "mcq": [{"q": "What problem happened on the trail?", "choices": ["A) Two riders got lost", "B) The horses flew", "C) The trail vanished"], "correct": "A"}, {"q": "How did they find them?", "choices": ["A) They listened and looked", "B) They gave up", "C) They stayed still all day"], "correct": "A"}]}, {"id": "ch4", "emoji": "🏔️", "title": "Chapter 4: The Hill", "text": ["The hill is tall and steep. The climb feels {{b1}}. Everyone starts to slow down.", "They take a break. They drink {{b2}}. They breathe and rest in the shade.", "Friends help each other. They carry each other’s {{b3}}. Soon they reach the top."], "blanks": [{"key": "b1", "correct": "hard"}, {"key": "b2", "correct": "water"}, {"key": "b3", "correct": "packs"}], "bank": ["hard", "water", "packs"], "mcq": [{"q": "What made the hill tough?", "choices": ["A) It was steep", "B) It was made of pillows", "C) It was underwater"], "correct": "A"}, {"q": "What helped them reach the top?", "choices": ["A) Breaks and helping carry packs", "B) Shouting at the hill", "C) Sitting forever"], "correct": "A"}]}, {"id": "ch5", "emoji": "🪂", "title": "Chapter 5: Hang Gliding", "text": ["At the top, the wind is {{b1}}. Some friends feel {{b2}}.", "Skyway Steve gives clear steps. Everyone checks the straps and the {{b3}}.", "They run, lift up, and glide. They land safely and smile."], "blanks": [{"key": "b1", "correct": "strong"}, {"key": "b2", "correct": "nervous"}, {"key": "b3", "correct": "helmet"}], "bank": ["strong", "nervous", "helmet"], "mcq": [{"q": "How did some friends feel?", "choices": ["A) Nervous", "B) Angry", "C) Sleepy"], "correct": "A"}, {"q": "What did they check before flying?", "choices": ["A) Straps and helmet", "B) Candy and toys", "C) Snow and ice"], "correct": "A"}]}]};
+const LS_KEY = "hangglide_cloze_noregen_colours_v2";
+const PIN = "5160";
+
+const pagesHost = document.getElementById("pagesHost");
+const pageTitle = document.getElementById("pageTitle");
+const pageHint  = document.getElementById("pageHint");
+const pagePill  = document.getElementById("pagePill");
+const prevBtn   = document.getElementById("prevBtn");
+const nextBtn   = document.getElementById("nextBtn");
+const resetBtn  = document.getElementById("resetBtn");
+const floater   = document.getElementById("floater");
+const studentIdEl = document.getElementById("studentId");
+const workDateEl  = document.getElementById("workDate");
+const formEl      = document.getElementById("mainForm");
+
+const pages = [{type:"intro", id:DATA.intro.id}, ...DATA.chapters.map(c=>({type:"chapter", id:c.id}))];
+
+function loadState(){ try{ const raw = localStorage.getItem(LS_KEY); return raw? JSON.parse(raw): null; }catch(e){ return null; } }
+function saveState(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(state)); }catch(e){} }
+
+let state = loadState() || { studentId:"", workDate:"", pageIndex:0, placements:{}, mcq:{} };
+let pageIndex = Number.isInteger(state.pageIndex) ? state.pageIndex : 0;
+
+function clampPageIndex(){ pageIndex = Math.max(0, Math.min(pages.length-1, pageIndex)); state.pageIndex = pageIndex; }
+
+function setHidden(name,val){
+  const el = formEl.querySelector(`input[name="${CSS.escape(name)}"]`);
+  if(el) el.value = (val ?? "");
+}
+
+studentIdEl.value = state.studentId || "";
+workDateEl.value  = state.workDate || "";
+studentIdEl.addEventListener("input", ()=>{ state.studentId = studentIdEl.value; saveState(); updateAssessment(); });
+workDateEl.addEventListener("change", ()=>{ state.workDate = workDateEl.value; saveState(); updateAssessment(); });
+
+function escapeHtml(s){
+  return String(s).replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[m]));
+}
+
+/* ===== Colouring (draggables + cloze text only) ===== */
+function colorizeWord(raw){
+  const s = String(raw);
+  const m = s.match(/^([^A-Za-z]*)([A-Za-z]+)([^A-Za-z]*)$/);
+  if(!m) return escapeHtml(s);
+  const pre = m[1], core = m[2], post = m[3];
+  const low = core.toLowerCase();
+  const vowels = new Set(["a","e","i","o","u"]);
+  const st = Array(core.length).fill("");
+
+  // Consonant blends (pink): ONLY when 2+ consonants occur before the first vowel (e.g., st-, bl-, str-)
+  let fv = -1;
+  for(let i=0;i<low.length;i++){ if(vowels.has(low[i])){ fv=i; break; } }
+  if(fv > 1){ // blend length >= 2
+    for(let i=0;i<fv;i++) st[i] = "pink";
+  }
+
+  // Vowel neighbours (blue): any adjacent vowels
+  for(let i=0;i<low.length-1;i++){ 
+    if(vowels.has(low[i]) && vowels.has(low[i+1])){ 
+      if(!st[i]) st[i] = "blue";
+      if(!st[i+1]) st[i+1] = "blue";
+    }
+  }
+
+  // R-controlled (purple): ar/er/ir/or/ur
+  const rc = ["ar","er","ir","or","ur"];
+  for(let i=0;i<low.length-1;i++){ 
+    const pair = low.slice(i,i+2);
+    if(rc.includes(pair)){ st[i] = "purple"; st[i+1] = "purple"; }
+  }
+
+  let out = escapeHtml(pre);
+  let runStyle = st[0] || "";
+  let run = "";
+  for(let i=0;i<core.length;i++){ 
+    const style = st[i] || "";
+    const ch = escapeHtml(core[i]);
+    if(style !== runStyle){ 
+      if(run) out += runStyle ? `<span class="${runStyle}">${run}</span>` : run;
+      runStyle = style;
+      run = ch;
+    } else {
+      run += ch;
+    }
+  }
+  if(run) out += runStyle ? `<span class="${runStyle}">${run}</span>` : run;
+  out += escapeHtml(post);
+  return out;
+}
+
+function colorizeTextSegment(text){
+  return String(text).split(/(\s+)/).map(part=>{
+    if(!part) return "";
+    if(/\s+/.test(part)) return part;
+    if(/^\{[a-zA-Z0-9]+\}$/.test(part)) return part; // keep placeholders
+    return colorizeWord(part);
+  }).join("");
+}
+/* ===== End colouring ===== */
+
+const tokenById = new Map();
+const tokenMeta = new Map();
+function makeTokenId(chId, idx){ return `${chId}_tok${idx}`; }
+
+function clearBlankUI(blankEl){ blankEl.classList.remove("filled"); blankEl.innerHTML = '<span class="ph">_____</span>'; }
+function setBlankToken(blankEl, tokenEl){ blankEl.classList.add("filled"); blankEl.innerHTML = ""; blankEl.appendChild(tokenEl); }
+function tokenReturnToHome(tokenId){
+  const tok = tokenById.get(tokenId);
+  if(!tok) return;
+  const meta = tokenMeta.get(tokenId);
+  const home = document.getElementById(meta.homeSlotId);
+  if(home) home.appendChild(tok);
+}
+
+function buildPagesOnce(){
+  pagesHost.innerHTML = "";
+
+  const introPage = document.createElement("div");
+  introPage.className = "page";
+  introPage.id = "page_intro";
+  introPage.innerHTML = `
+    <div class="card">
+      <div class="block">
+        <div class="story">
+          <p><strong>${DATA.intro.emoji} ${escapeHtml(DATA.intro.title)}</strong></p>
+          ${DATA.intro.text.map(t=>`<p>${colorizeTextSegment(t)}</p>`).join("")}
+          <div class="smallNote">Click Next to start Chapter 1.</div>
+        </div>
+      </div>
+    </div>
+  `;
+  pagesHost.appendChild(introPage);
+
+  DATA.chapters.forEach(ch=>{
+    const page = document.createElement("div");
+    page.className = "page";
+    page.id = `page_${ch.id}`;
+
+    let storyHtml = `<p><strong>${ch.emoji} ${escapeHtml(ch.title)}</strong></p>`;
+    ch.text.forEach(line=>{
+      let rendered = colorizeTextSegment(line);
+      ch.blanks.forEach((b,i)=>{
+        const blankName = `${ch.id}_blank${i+1}`;
+        const token = `{${b.key}}`;
+        rendered = rendered.replace(token, `<span class="blank" data-blank="${blankName}"><span class="ph">_____</span></span>`);
+      });
+      storyHtml += `<p>${rendered}</p>`;
+    });
+
+    const slots = ch.bank.map((w,i)=>{
+      const slotId = `${ch.id}_slot${i+1}`;
+      return `<span class="slot" id="${slotId}" data-slot="${slotId}"></span>`;
+    }).join("");
+
+    const bankHtml = `
+      <div class="bank">
+        <div class="bankTitle">Word Bank</div>
+        <div class="bankRow" data-bank="${ch.id}">${slots}</div>
+        <div class="smallNote">Tip: You can drag words back to the bank.</div>
+      </div>
+    `;
+
+    const mcqHtml = `
+      <div class="mcq">
+        <div class="mcqTitle">Chapter Check</div>
+        ${ch.mcq.map((q,qi)=>{
+          const qname = `${ch.id}_mcq${qi+1}`;
+          return `
+            <div class="q">
+              <div class="qtext">${colorizeTextSegment(q.q)}</div>
+              ${q.choices.map((c,ci)=>{
+                const letter = ["A","B","C"][ci];
+                return `
+                  <label class="choice">
+                    <input type="radio" name="${qname}" value="${letter}">
+                    <span>${colorizeTextSegment(c)}</span>
+                  </label>
+                `;
+              }).join("")}
+            </div>
+          `;
+        }).join("")}
+      </div>
+    `;
+
+    page.innerHTML = `
+      <div class="card">
+        <div class="block">
+          <div class="story">${storyHtml}${mcqHtml}</div>
+          ${bankHtml}
+        </div>
+      </div>
+    `;
+    pagesHost.appendChild(page);
+  });
+
+  // Create tokens ONCE (no regeneration) and put them into fixed home slots
+  DATA.chapters.forEach(ch=>{
+    ch.bank.forEach((w,i)=>{
+      const tokId = makeTokenId(ch.id, i+1);
+      const slotId = `${ch.id}_slot${i+1}`;
+
+      const tok = document.createElement("span");
+      tok.className = "token";
+      tok.innerHTML = colorizeWord(w); // coloured token
+      tok.dataset.tokenId = tokId;
+      tok.dataset.word = w;
+      tok.dataset.chapter = ch.id;
+      tok.dataset.homeSlot = slotId;
+
+      tokenById.set(tokId, tok);
+      tokenMeta.set(tokId, {chapterId: ch.id, word: w, homeSlotId: slotId});
+
+      document.getElementById(slotId).appendChild(tok);
+    });
+  });
+}
+
+let drag = null;
+function dropTargetAt(x,y){
+  const el = document.elementFromPoint(x,y);
+  if(!el) return null;
+  const blank = el.closest(".blank[data-blank]");
+  if(blank) return {type:"blank", el: blank};
+  const slot = el.closest(".slot[data-slot]");
+  if(slot) return {type:"slot", el: slot};
+  const bankRow = el.closest(".bankRow[data-bank]");
+  if(bankRow) return {type:"bankrow", el: bankRow};
+  return null;
+}
+
+function startDrag(e, tokenEl){
+  e.preventDefault();
+  tokenEl.setPointerCapture?.(e.pointerId);
+
+  floater.innerHTML = "";
+  const clone = tokenEl.cloneNode(true);
+  clone.style.pointerEvents = "none";
+  clone.style.opacity = "0.98";
+  floater.appendChild(clone);
+  floater.style.left = (e.clientX - 18) + "px";
+  floater.style.top  = (e.clientY - 18) + "px";
+
+  tokenEl.style.visibility = "hidden";
+  drag = {pointerId: e.pointerId, tokenId: tokenEl.dataset.tokenId, fromParentId: tokenEl.parentElement?.id || ""};
+
+  document.addEventListener("pointermove", onMove, {passive:false});
+  document.addEventListener("pointerup", onUp, {passive:false});
+}
+
+function onMove(e){
+  if(!drag || e.pointerId !== drag.pointerId) return;
+  floater.style.left = (e.clientX - 18) + "px";
+  floater.style.top  = (e.clientY - 18) + "px";
+
+  // Auto-scroll while dragging (hard rule)
+  const edge = 70, maxSpeed = 18;
+  const y = e.clientY;
+  let dy = 0;
+  if(y < edge) dy = -Math.min(maxSpeed, edge - y);
+  else if(y > window.innerHeight - edge) dy = Math.min(maxSpeed, y - (window.innerHeight - edge));
+  if(dy) window.scrollBy({top:dy,left:0,behavior:"auto"});
+
+  document.querySelectorAll(".blank.hover").forEach(b=>b.classList.remove("hover"));
+  const t = dropTargetAt(e.clientX, e.clientY);
+  if(t && t.type==="blank") t.el.classList.add("hover");
+}
+
+function blankNameForEl(blankEl){ return blankEl.dataset.blank; }
+
+function findBlankHoldingToken(tokenId){
+  const el = tokenById.get(tokenId);
+  if(!el) return null;
+  const blank = el.closest(".blank[data-blank]");
+  return blank ? blankNameForEl(blank) : null;
+}
+
+function tokenReturnToHome(tokenId){
+  const tok = tokenById.get(tokenId);
+  if(!tok) return;
+  const meta = tokenMeta.get(tokenId);
+  const home = document.getElementById(meta.homeSlotId);
+  if(home) home.appendChild(tok);
+}
+
+function clearBlankUI(blankEl){ blankEl.classList.remove("filled"); blankEl.innerHTML = '<span class="ph">_____</span>'; }
+function setBlankToken(blankEl, tokenEl){ blankEl.classList.add("filled"); blankEl.innerHTML = ""; blankEl.appendChild(tokenEl); }
+
+function restorePlacements(){
+  document.querySelectorAll(".blank[data-blank]").forEach(b=>clearBlankUI(b));
+  tokenById.forEach((tok,id)=>tokenReturnToHome(id));
+  Object.entries(state.placements || {}).forEach(([blankName, tokenId])=>{
+    const blankEl = document.querySelector(`.blank[data-blank="${CSS.escape(blankName)}"]`);
+    const tok = tokenById.get(tokenId);
+    if(blankEl && tok) setBlankToken(blankEl, tok);
+  });
+}
+
+function onUp(e){
+  if(!drag || e.pointerId !== drag.pointerId) return;
+  document.removeEventListener("pointermove", onMove);
+  document.removeEventListener("pointerup", onUp);
+  document.querySelectorAll(".blank.hover").forEach(b=>b.classList.remove("hover"));
+
+  const tok = tokenById.get(drag.tokenId);
+  if(tok) tok.style.visibility = "";
+
+  const target = dropTargetAt(e.clientX, e.clientY);
+
+  if(tok && target && target.type==="blank"){
+    const blankEl = target.el;
+    const blankName = blankNameForEl(blankEl);
+
+    const existingTok = blankEl.querySelector(".token");
+    if(existingTok){
+      const existingId = existingTok.dataset.tokenId;
+      delete state.placements[blankName];
+      tokenReturnToHome(existingId);
+    }
+
+    const currentBlankName = findBlankHoldingToken(drag.tokenId);
+    if(currentBlankName && currentBlankName !== blankName){
+      const currentBlankEl = document.querySelector(`.blank[data-blank="${CSS.escape(currentBlankName)}"]`);
+      if(currentBlankEl) clearBlankUI(currentBlankEl);
+      delete state.placements[currentBlankName];
+    }
+
+    setBlankToken(blankEl, tok);
+    state.placements[blankName] = drag.tokenId;
+  } else if(tok && target && (target.type==="slot" || target.type==="bankrow")){
+    const currentBlankName = findBlankHoldingToken(drag.tokenId);
+    if(currentBlankName){
+      const currentBlankEl = document.querySelector(`.blank[data-blank="${CSS.escape(currentBlankName)}"]`);
+      if(currentBlankEl) clearBlankUI(currentBlankEl);
+      delete state.placements[currentBlankName];
+    }
+    tokenReturnToHome(drag.tokenId);
+  } else if(tok){
+    const parent = document.getElementById(drag.fromParentId);
+    if(parent) parent.appendChild(tok);
+    else tokenReturnToHome(drag.tokenId);
+  }
+
+  floater.innerHTML = "";
+  drag = null;
+  updateAssessment();
+  saveState();
+}
+
+function wireTokens(){ tokenById.forEach(tok=>tok.addEventListener("pointerdown", (e)=>startDrag(e, tok))); }
+
+function wireMCQ(){
+  DATA.chapters.forEach(ch=>{
+    ch.mcq.forEach((q,qi)=>{
+      const qname = `${ch.id}_mcq${qi+1}`;
+      document.querySelectorAll(`input[name="${CSS.escape(qname)}"]`).forEach(r=>{
+        r.addEventListener("change", ()=>{
+          if(r.checked){ state.mcq[qname] = r.value; saveState(); updateAssessment(); }
+        });
+      });
+    });
+  });
+}
+
+function restoreMCQ(){
+  DATA.chapters.forEach(ch=>{
+    ch.mcq.forEach((q,qi)=>{
+      const qname = `${ch.id}_mcq${qi+1}`;
+      const val = (state.mcq && state.mcq[qname]) ? state.mcq[qname] : "";
+      document.querySelectorAll(`input[name="${CSS.escape(qname)}"]`).forEach(r=>{ r.checked = (val && r.value===val); });
+    });
+  });
+}
+
+function updateAssessment(){
+  setHidden("student_id", state.studentId || "");
+  setHidden("work_date", state.workDate || "");
+
+  let C=0,I=0,B=0;
+
+  DATA.chapters.forEach(ch=>{
+    ch.blanks.forEach((b,i)=>{
+      const blankName = `${ch.id}_blank${i+1}`;
+      const tokId = (state.placements && state.placements[blankName]) ? state.placements[blankName] : "";
+      const studentWord = tokId ? (tokenMeta.get(tokId)?.word || "") : "";
+      const correct = b.correct;
+
+      setHidden(`${blankName}_student`, studentWord);
+      if(!studentWord){ setHidden(`${blankName}_result`, ""); B++; }
+      else if(studentWord.toLowerCase() === correct.toLowerCase()){ setHidden(`${blankName}_result`, "correct"); C++; }
+      else { setHidden(`${blankName}_result`, "incorrect"); I++; }
+    });
+  });
+
+  DATA.chapters.forEach(ch=>{
+    ch.mcq.forEach((q,qi)=>{
+      const qname = `${ch.id}_mcq${qi+1}`;
+      const student = (state.mcq && state.mcq[qname]) ? state.mcq[qname] : "";
+      const correct = q.correct;
+
+      setHidden(`${qname}_student`, student);
+      if(!student){ setHidden(`${qname}_result`, ""); B++; }
+      else if(student === correct){ setHidden(`${qname}_result`, "correct"); C++; }
+      else { setHidden(`${qname}_result`, "incorrect"); I++; }
+    });
+  });
+
+  setHidden("tally_correct", C);
+  setHidden("tally_incorrect", I);
+  setHidden("tally_blank", B);
+  const denom = C + I;
+  const pct = denom ? Math.round((C/denom)*100) : "";
+  setHidden("score_percent_hidden", pct);
+}
+
+function showPage(){
+  clampPageIndex();
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  const meta = pages[pageIndex];
+  const el = (meta.type==="intro") ? document.getElementById("page_intro") : document.getElementById(`page_${meta.id}`);
+  if(el) el.classList.add("active");
+
+  if(meta.type==="intro"){ pageTitle.textContent = `${DATA.intro.emoji} ${DATA.intro.title}`; pageHint.textContent = "Read the introduction, then press Next."; }
+  else {
+    const ch = DATA.chapters.find(x=>x.id===meta.id);
+    pageTitle.textContent = `${ch.emoji} ${ch.title}`;
+    pageHint.textContent = "Drag each word into the blank (no extras). Then answer 2 questions.";
+  }
+  pagePill.textContent = `Page ${pageIndex+1} of ${pages.length}`;
+  prevBtn.disabled = (pageIndex === 0);
+  nextBtn.disabled = (pageIndex === pages.length-1);
+
+  restoreMCQ();
+  restorePlacements();
+  updateAssessment();
+  saveState();
+}
+
+prevBtn.addEventListener("click", ()=>{ pageIndex--; clampPageIndex(); showPage(); });
+nextBtn.addEventListener("click", ()=>{ pageIndex++; clampPageIndex(); showPage(); });
+
+resetBtn.addEventListener("click", (ev)=>{
+  if(!ev.shiftKey){ alert("Hold SHIFT and click Reset Page."); return; }
+  const ok = confirm("⚠️ Reset this page? This will clear answers on this page.");
+  if(!ok) return;
+  const pin = prompt("Enter PIN to reset:");
+  if(pin !== PIN){ alert("Wrong PIN."); return; }
+
+  const meta = pages[pageIndex];
+  if(meta.type==="chapter"){
+    const ch = DATA.chapters.find(x=>x.id===meta.id);
+    ch.blanks.forEach((b,i)=>{ const blankName = `${ch.id}_blank${i+1}`; if(state.placements && state.placements[blankName]) delete state.placements[blankName]; });
+    ch.mcq.forEach((q,qi)=>{ const qname = `${ch.id}_mcq${qi+1}`; state.mcq[qname] = ""; document.querySelectorAll(`input[name="${CSS.escape(qname)}"]`).forEach(r=>r.checked=false); });
+  }
+  restorePlacements();
+  updateAssessment();
+  saveState();
+});
+
+formEl.addEventListener("submit", ()=>{ updateAssessment(); saveState(); });
+
+buildPagesOnce();
+wireTokens();
+wireMCQ();
+clampPageIndex();
+showPage();
+</script>
+</body>
+</html>
